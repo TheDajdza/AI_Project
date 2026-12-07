@@ -1,0 +1,10 @@
+{
+  "os": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "pytorch": "2.6.0+cpu",
+  "numpy": "1.26.4",
+  "torch_geometric": "2.8.1",
+  "cpu": "x86_64",
+  "torch_sparse": "0.6.18+pt26cpu",
+  "torch_scatter": "2.1.2+pt26cpu"
+}
