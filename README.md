@@ -94,7 +94,8 @@ settings. Use `--full-search` for the paper-sized search settings,
 `--fresh` to explicitly remove generated dataset/split/model/attack files
 before starting, or `--skip-setup` to reuse `.venv` without package
 installation. By default, existing splits and compatible trained models are
-reused.
+reused. The script validates the cached CoraML archive and removes it if
+corrupt, allowing PyG to download a fresh copy.
 
 ### Key Parameters
 

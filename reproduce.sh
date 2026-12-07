@@ -62,6 +62,30 @@ fi
 
 mkdir -p reproduction data/dataset data/splits data/models data/logs
 
+CORA_CACHE=data/dataset/cora_ml/raw/cora_ml.npz
+if [[ -e "$CORA_CACHE" ]] && ! .venv/bin/python - "$CORA_CACHE" <<'PY'
+import sys
+import zipfile
+
+path = sys.argv[1]
+required = {
+    "adj_data.npy", "adj_indices.npy", "adj_indptr.npy", "adj_shape.npy",
+    "attr_data.npy", "attr_indices.npy", "attr_indptr.npy", "attr_shape.npy",
+    "labels.npy",
+}
+try:
+    with zipfile.ZipFile(path) as archive:
+        names = {name.rsplit("/", 1)[-1] for name in archive.namelist()}
+        if not required.issubset(names) or archive.testzip() is not None:
+            raise ValueError("invalid CoraML archive")
+except (OSError, ValueError, zipfile.BadZipFile):
+    sys.exit(1)
+PY
+then
+  echo "==> Removing invalid CoraML cache; PyG will download it again"
+  rm -f "$CORA_CACHE"
+fi
+
 echo "==> Creating five CoraML non-stratified splits"
 $PY bin/make_splits.py with \
   dataset_name=cora_ml n_runs=5 seed=10 recreate_splits=false \

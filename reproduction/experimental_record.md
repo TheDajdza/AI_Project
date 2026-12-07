@@ -7,6 +7,11 @@ comparison between EvA and PRBCD. It is not an exact reproduction: the graph
 splits and evaluation protocol follow the paper closely, but the attack search
 budgets were reduced for the available CPU-only machine.
 
+The CoraML cache initially contained a zero-byte archive. It was replaced with
+the upstream archive, validated, and processed successfully. The orchestrator
+now checks the cached NPZ structure and removes an invalid cache so PyG can
+download it again. The results below are from the completed rerun.
+
 The reference values below are from Table 8 of
 [EvA: Evolutionary Attacks on Graphs](../ICLR-2026-eva-evolutionary-attacks-on-graphs-Paper-Conference.pdf).
 
@@ -65,15 +70,15 @@ five splits. Lower attacked accuracy means a more effective attack.
 |---:|---:|---:|---:|---:|
 | 0.01 | 78.36 +/- 1.19 | 79.36 +/- 1.15 | 74.80 +/- 1.50 | 76.44 +/- 1.64 |
 | 0.02 | 75.23 +/- 1.09 | 77.51 +/- 1.39 | 68.97 +/- 1.58 | 73.17 +/- 1.39 |
-| 0.05 | 69.89 +/- 1.09 | 75.59 +/- 3.21 | 52.95 +/- 1.91 | 66.48 +/- 2.13 |
-| 0.10 | 65.91 +/- 1.84 | 74.59 +/- 2.79 | 41.99 +/- 2.06 | 58.51 +/- 1.77 |
-| 0.15 | 64.34 +/- 1.16 | 74.88 +/- 3.24 | 37.65 +/- 2.74 | 52.67 +/- 2.09 |
+| 0.05 | 69.89 +/- 1.09 | 74.59 +/- 1.50 | 52.95 +/- 1.91 | 66.48 +/- 2.13 |
+| 0.10 | 65.91 +/- 1.84 | 74.02 +/- 3.35 | 41.99 +/- 2.06 | 58.51 +/- 1.77 |
+| 0.15 | 64.34 +/- 1.16 | 74.02 +/- 3.38 | 37.65 +/- 2.74 | 52.67 +/- 2.09 |
 
 Both attacks leave lower accuracy as the budget grows overall. EvA decreases at
-every tested budget. PRBCD has a small non-monotonic increase from 0.10 to 0.15
-(74.59% to 74.88%), consistent with variability in this short run. EvA is more
-effective than PRBCD at all five budgets in this run: its mean test accuracy is
-1.00 to 10.53 percentage points lower.
+every tested budget. PRBCD's mean accuracy decreases through epsilon 0.10 and
+then stays level at 0.15; the split variability is larger than for EvA at the
+highest budgets. EvA is more effective than PRBCD at all five budgets in this
+run: its mean test accuracy is 1.00 to 9.68 percentage points lower.
 
 Both methods are substantially less damaging here than in the paper. For
 example, at epsilon 0.15 this run's EvA accuracy is 64.34%, compared with
@@ -94,10 +99,10 @@ training time was not separately measured.
 
 | Method | epsilon 0.01 | 0.02 | 0.05 | 0.10 | 0.15 | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| EvA | 148 s | 151 s | 151 s | 153 s | 157 s | 760 s |
-| PRBCD | 141 s | 138 s | 141 s | 141 s | 139 s | 700 s |
+| EvA | 152 s | 152 s | 153 s | 156 s | 159 s | 772 s |
+| PRBCD | 138 s | 123 s | 140 s | 140 s | 138 s | 679 s |
 
-Total measured attack time was 1,460 seconds (24 minutes 20 seconds).
+Total measured attack time was 1,451 seconds (24 minutes 11 seconds).
 
 - OS/kernel: Linux, kernel 6.8.0-149-generic.
 - Python: 3.10.12.

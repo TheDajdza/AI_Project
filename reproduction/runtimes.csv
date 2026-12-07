@@ -1,0 +1,11 @@
+method,epsilon,splits,wall_time_seconds
+EvA,0.01,5,152
+PRBCD,0.01,5,138
+EvA,0.02,5,152
+PRBCD,0.02,5,123
+EvA,0.05,5,153
+PRBCD,0.05,5,140
+EvA,0.1,5,156
+PRBCD,0.1,5,140
+EvA,0.15,5,159
+PRBCD,0.15,5,138
