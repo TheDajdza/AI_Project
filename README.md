@@ -78,6 +78,24 @@ python3 bin/make_attack.py with \
     wandb_flag=False device="cuda:0"
 ```
 
+### One-command reproduction
+
+From the repository root:
+
+```bash
+./reproduce.sh
+```
+
+This creates or updates `.venv`, creates five CoraML splits, retrains five GCN
+models, runs EvA and PRBCD at epsilon 0.01, 0.02, 0.05, 0.10, and 0.15,
+and regenerates the CSV, chart, runtime, and environment artifacts in
+`reproduction/`. The default uses the recorded resource-limited CPU search
+settings. Use `--full-search` for the paper-sized search settings,
+`--fresh` to explicitly remove generated dataset/split/model/attack files
+before starting, or `--skip-setup` to reuse `.venv` without package
+installation. By default, existing splits and compatible trained models are
+reused.
+
 ### Key Parameters
 
 | Parameter | Description | Default |

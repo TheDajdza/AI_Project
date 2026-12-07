@@ -205,3 +205,9 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Local experiment datasets, splits, checkpoints, and attack artifacts
+/data/dataset/
+/data/splits/
+/data/models/
+/data/logs/
