@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="600" viewBox="0 0 1920 600">
+  <rect width="1920" height="600" fill="#f7f8fb"/>
+  <text x="96" y="100" fill="#182033" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="52" font-weight="800">Our reproduced results · CoraML</text>
+  <text x="98" y="151" fill="#667085" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26">Inductive node classification · GCN · test accuracy (%) · mean ± sample standard deviation over five splits</text>
+
+  <rect x="96" y="205" width="1728" height="104" rx="18" fill="#10182c"/>
+  <text x="130" y="268" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="27" font-weight="800">Model</text>
+  <text x="390" y="268" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="27" font-weight="800">Attack</text>
+  <text x="728" y="245" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">ε = 0.01</text>
+  <text x="728" y="279" text-anchor="middle" fill="#b9c3d5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19">1% budget</text>
+  <text x="948" y="268" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">ε = 0.02</text>
+  <text x="1168" y="268" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">ε = 0.05</text>
+  <text x="1388" y="268" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">ε = 0.10</text>
+  <text x="1608" y="268" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">ε = 0.15</text>
+
+  <rect x="96" y="309" width="1728" height="104" fill="#ffffff"/>
+  <rect x="96" y="413" width="1728" height="104" fill="#f0f3f8"/>
+  <text x="130" y="434" fill="#182033" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="27" font-weight="800">GCN</text>
+  <text x="390" y="372" fill="#a43b43" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="25" font-weight="800">EvA</text>
+  <text x="390" y="476" fill="#344054" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">PRBCD</text>
+
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="25" text-anchor="middle" fill="#344054">
+    <text x="728" y="372">78.36 ± 1.19</text>
+    <text x="948" y="372">75.23 ± 1.09</text>
+    <text x="1168" y="372">69.89 ± 1.09</text>
+    <text x="1388" y="372">65.91 ± 1.84</text>
+    <text x="1608" y="372">64.34 ± 1.16</text>
+    <text x="728" y="476">79.36 ± 1.15</text>
+    <text x="948" y="476">77.51 ± 1.39</text>
+    <text x="1168" y="476">74.59 ± 1.50</text>
+    <text x="1388" y="476">74.02 ± 3.35</text>
+    <text x="1608" y="476">74.02 ± 3.38</text>
+  </g>
+  <g stroke="#d7dde8" stroke-width="1">
+    <line x1="96" y1="413" x2="1824" y2="413"/>
+  </g>
+</svg>

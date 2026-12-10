@@ -3,6 +3,7 @@ set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")" && pwd)
 cd "$ROOT"
+RESULTS_DIR=our_work/reproduction
 
 SKIP_SETUP=0
 FULL_SEARCH=0
@@ -19,7 +20,7 @@ Options:
   -h, --help       Show this help
 
 Default mode reproduces the resource-limited CPU run recorded in
-reproduction/experimental_record.md: 50 EvA steps, population 32, and
+our_work/reproduction/experimental_record.md: 50 EvA steps, population 32, and
 50 PRBCD epochs / 10 fine-tune epochs.
 USAGE
 }
@@ -57,10 +58,10 @@ export PYTHONPATH="$ROOT/GNNSetup:$ROOT/Eva"
 if (( FRESH == 1)); then
   echo "==> Starting from clean generated experiment data"
   rm -rf data/dataset data/splits data/models data/logs
-  rm -f reproduction/per_split_results.csv reproduction/summary.csv reproduction/runtimes.csv reproduction/paper_table8.csv reproduction/accuracy_vs_budget.png
+  rm -f "$RESULTS_DIR"/per_split_results.csv "$RESULTS_DIR"/summary.csv "$RESULTS_DIR"/runtimes.csv "$RESULTS_DIR"/paper_table8.csv "$RESULTS_DIR"/accuracy_vs_budget.png
 fi
 
-mkdir -p reproduction data/dataset data/splits data/models data/logs
+mkdir -p "$RESULTS_DIR" data/dataset data/splits data/models data/logs
 
 CORA_CACHE=data/dataset/cora_ml/raw/cora_ml.npz
 if [[ -e "$CORA_CACHE" ]] && ! .venv/bin/python - "$CORA_CACHE" <<'PY'
@@ -101,8 +102,8 @@ $PY bin/vanilla_train.py with \
   training_split_type=non-stratified \
   validation_split_type=non-stratified test_split_type=non-stratified
 
-: > reproduction/runtimes.csv
-printf 'method,epsilon,splits,wall_time_seconds\n' >> reproduction/runtimes.csv
+: > "$RESULTS_DIR"/runtimes.csv
+printf 'method,epsilon,splits,wall_time_seconds\n' >> "$RESULTS_DIR"/runtimes.csv
 
 run_attack() {
   local method=$1
@@ -124,7 +125,7 @@ run_attack() {
     $extra_args
   end=$SECONDS
   elapsed=$((end - start))
-  printf '%s,%s,5,%s\n' "$method" "$epsilon" "$elapsed" >> reproduction/runtimes.csv
+  printf '%s,%s,5,%s\n' "$method" "$epsilon" "$elapsed" >> "$RESULTS_DIR"/runtimes.csv
 }
 
 if (( FULL_SEARCH == 1)); then
@@ -141,7 +142,7 @@ for epsilon in 0.01 0.02 0.05 0.1 0.15; do
 done
 
 echo "==> Aggregating split results, summary statistics, and chart"
-$PY reproduction/aggregate_results.py
+$PY "$RESULTS_DIR"/aggregate_results.py
 
 echo "==> Reproduction complete"
-cat reproduction/summary.csv
+cat "$RESULTS_DIR"/summary.csv

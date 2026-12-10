@@ -13,7 +13,7 @@ now checks the cached NPZ structure and removes an invalid cache so PyG can
 download it again. The results below are from the completed rerun.
 
 The reference values below are from Table 8 of
-[EvA: Evolutionary Attacks on Graphs](../ICLR-2026-eva-evolutionary-attacks-on-graphs-Paper-Conference.pdf).
+[EvA: Evolutionary Attacks on Graphs](../../original_materials/ICLR-2026-eva-evolutionary-attacks-on-graphs-Paper-Conference.pdf).
 
 ## Protocol
 

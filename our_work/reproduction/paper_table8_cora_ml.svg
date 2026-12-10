@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#f7f8fb"/>
+  <text x="96" y="106" fill="#182033" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="54" font-weight="800">Paper results · CoraML</text>
+  <text x="98" y="157" fill="#667085" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="27">Inductive node classification · test accuracy (%) · mean ± standard deviation over five splits</text>
+
+  <rect x="96" y="210" width="1728" height="104" rx="18" fill="#10182c"/>
+  <text x="130" y="273" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="27" font-weight="800">Model</text>
+  <text x="390" y="273" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="27" font-weight="800">Attack</text>
+  <text x="728" y="250" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">ε = 0.01</text>
+  <text x="728" y="284" text-anchor="middle" fill="#b9c3d5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19">small budget</text>
+  <text x="948" y="273" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">0.02</text>
+  <text x="1168" y="273" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">0.05</text>
+  <text x="1388" y="273" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">0.10</text>
+  <text x="1608" y="273" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">0.15</text>
+  <text x="1770" y="273" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">0.20</text>
+
+  <rect x="96" y="314" width="1728" height="88" fill="#ffffff"/>
+  <rect x="96" y="402" width="1728" height="88" fill="#f0f3f8"/>
+  <rect x="96" y="490" width="1728" height="88" fill="#ffffff"/>
+  <rect x="96" y="578" width="1728" height="88" fill="#f0f3f8"/>
+  <rect x="96" y="666" width="1728" height="88" fill="#ffffff"/>
+  <rect x="96" y="754" width="1728" height="88" fill="#f0f3f8"/>
+  <rect x="96" y="842" width="1728" height="88" fill="#ffffff"/>
+  <rect x="96" y="930" width="1728" height="88" fill="#f0f3f8"/>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="25" fill="#182033">
+    <text x="130" y="370" font-weight="800">APPNP</text>
+    <text x="390" y="370" fill="#a43b43" font-weight="800">EvA</text>
+    <text x="390" y="458" fill="#344054" font-weight="700">PRBCD</text>
+    <text x="130" y="546" font-weight="800">GAT</text>
+    <text x="390" y="546" fill="#a43b43" font-weight="800">EvA</text>
+    <text x="390" y="634" fill="#344054" font-weight="700">PRBCD</text>
+    <text x="130" y="722" font-weight="800">GCN</text>
+    <text x="390" y="722" fill="#a43b43" font-weight="800">EvA</text>
+    <text x="390" y="810" fill="#344054" font-weight="700">PRBCD</text>
+    <text x="130" y="898" font-weight="800">GPRGNN</text>
+    <text x="390" y="898" fill="#a43b43" font-weight="800">EvA</text>
+    <text x="390" y="986" fill="#344054" font-weight="700">PRBCD</text>
+  </g>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" text-anchor="middle" fill="#344054">
+    <text x="728" y="370">76.65 ± 1.32</text><text x="948" y="370">71.03 ± 1.44</text><text x="1168" y="370">56.51 ± 1.60</text><text x="1388" y="370">49.32 ± 1.84</text><text x="1608" y="370">44.77 ± 2.04</text><text x="1770" y="370">41.42 ± 1.41</text>
+    <text x="728" y="458">78.65 ± 0.99</text><text x="948" y="458">75.30 ± 1.27</text><text x="1168" y="458">68.75 ± 1.22</text><text x="1388" y="458">61.57 ± 1.65</text><text x="1608" y="458">55.44 ± 1.58</text><text x="1770" y="458">49.96 ± 2.42</text>
+    <text x="728" y="546">64.20 ± 1.89</text><text x="948" y="546">58.51 ± 2.45</text><text x="1168" y="546">40.99 ± 1.60</text><text x="1388" y="546">15.30 ± 4.47</text><text x="1608" y="546">9.40 ± 6.83</text><text x="1770" y="546">8.11 ± 6.65</text>
+    <text x="728" y="634">70.07 ± 2.82</text><text x="948" y="634">66.55 ± 2.21</text><text x="1168" y="634">58.58 ± 3.33</text><text x="1388" y="634">49.61 ± 6.55</text><text x="1608" y="634">39.86 ± 6.78</text><text x="1770" y="634">36.94 ± 7.09</text>
+  </g>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" text-anchor="middle" fill="#344054">
+    <text x="728" y="722">74.80 ± 1.50</text><text x="948" y="722">68.97 ± 1.58</text><text x="1168" y="722">52.95 ± 1.91</text><text x="1388" y="722">41.99 ± 2.06</text><text x="1608" y="722">37.65 ± 2.74</text><text x="1770" y="722">35.37 ± 2.38</text>
+    <text x="728" y="810">76.44 ± 1.64</text><text x="948" y="810">73.17 ± 1.39</text><text x="1168" y="810">66.48 ± 2.13</text><text x="1388" y="810">58.51 ± 1.77</text><text x="1608" y="810">52.67 ± 2.09</text><text x="1770" y="810">47.19 ± 2.02</text>
+  </g>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" text-anchor="middle" fill="#344054">
+    <text x="728" y="898">72.53 ± 4.11</text><text x="948" y="898">66.83 ± 4.54</text><text x="1168" y="898">51.53 ± 5.57</text><text x="1388" y="898">42.21 ± 8.52</text><text x="1608" y="898">37.01 ± 9.83</text><text x="1770" y="898">34.52 ± 9.83</text>
+    <text x="728" y="986">74.95 ± 3.08</text><text x="948" y="986">71.67 ± 2.76</text><text x="1168" y="986">64.84 ± 4.18</text><text x="1388" y="986">57.94 ± 4.55</text><text x="1608" y="986">53.24 ± 5.20</text><text x="1770" y="986">48.68 ± 6.52</text>
+  </g>
+
+  <g stroke="#d7dde8" stroke-width="1">
+    <line x1="96" y1="402" x2="1824" y2="402"/><line x1="96" y1="490" x2="1824" y2="490"/>
+    <line x1="96" y1="578" x2="1824" y2="578"/><line x1="96" y1="666" x2="1824" y2="666"/>
+    <line x1="96" y1="754" x2="1824" y2="754"/><line x1="96" y1="842" x2="1824" y2="842"/>
+    <line x1="96" y1="930" x2="1824" y2="930"/>
+  </g>
+  <text x="98" y="1052" fill="#667085" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20">Source: EvA paper, Table 8 · Lower accuracy indicates a stronger attack</text>
+</svg>

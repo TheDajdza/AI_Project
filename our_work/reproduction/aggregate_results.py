@@ -11,7 +11,7 @@ import numpy as np
 import torch
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "GNNSetup"))
 sys.path.insert(0, str(ROOT / "Eva"))
 
@@ -19,7 +19,7 @@ from gnn_setup.setups.data import load_dataset_split
 from gnn_setup.setups.models import load_trained_model
 from gnn_setup.utils.configs_manager import refine_model_configs
 
-OUT = ROOT / "reproduction"
+OUT = ROOT / "our_work" / "reproduction"
 LOGS = ROOT / "data" / "logs"
 SPLITS = ROOT / "data" / "splits"
 MODELS = ROOT / "data" / "models"

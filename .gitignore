@@ -211,7 +211,3 @@ __marimo__/
 /data/splits/
 /data/models/
 /data/logs/
-/reproduction/expanded_data/
-/reproduction/expanded_logs/
-/reproduction/expanded_workspace/
-/reproduction/expanded_status.jsonl
