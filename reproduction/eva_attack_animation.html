@@ -39,16 +39,16 @@ const svg=document.getElementById('svg'), details=document.getElementById('detai
 const nodes=[
  {id:'A',x:130,y:110,c:'node-hot'}, {id:'B',x:310,y:72,c:'node-base'}, {id:'C',x:495,y:130,c:'node-base'},
  {id:'D',x:210,y:235,c:'node-target'}, {id:'E',x:390,y:220,c:'node-target'}, {id:'F',x:520,y:330,c:'node-base'},
- {id:'G',x:135,y:355,c:'node-base'}, {id:'H',x:320,y:395,c:'node-hot'}, {id:'I',x:420,y:115,c:'node-base'}
+ {id:'G',x:135,y:355,c:'node-base'}, {id:'H',x:320,y:395,c:'node-hot'}
 ];
-const edges=[[0,1],[0,3],[1,2],[1,4],[1,8],[2,4],[2,5],[3,6],[3,4],[3,7],[4,5],[4,7],[4,8],[5,7],[6,7],[7,8]];
+const edges=[[0,1],[0,3],[1,2],[1,4],[2,4],[2,5],[3,6],[3,4],[3,7],[4,5],[4,7],[5,7],[6,7]];
 let step=0, timer=null, playing=true;
 function el(name,attrs={},text=''){const e=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text)e.textContent=text;return e}
 function drawGraph(mode){svg.innerHTML='';const g=el('g',{});svg.appendChild(g);
  for(const [i,j] of edges){const a=nodes[i],b=nodes[j];let cls='edge';if(mode>=4&&(i===0&&j===4))cls+=' added';if(mode>=4&&(i===3&&j===7))cls+=' removed';if(mode===3&&((i===0&&j===4)||(i===3&&j===7)))cls+=' focus';g.appendChild(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:cls}))}
  if(mode>=4){const a=nodes[0],b=nodes[4];g.appendChild(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'edge added'}));}
  nodes.forEach(n=>{g.appendChild(el('circle',{cx:n.x,cy:n.y,r:n.c==='node-target'?29:25,class:n.c}));g.appendChild(el('text',{x:n.x,y:n.y+5,class:'node-label'},n.id));if(n.c==='node-hot'||n.c==='node-target'){g.appendChild(el('circle',{cx:n.x,cy:n.y,r:28,class:'halo pulse'}))}});
- if(mode===1){g.appendChild(el('rect',{x:65,y:82,width:500,height:315,rx:18,fill:'none',stroke:'#31c7d9','stroke-width':3,'stroke-dasharray':'9 7',opacity:.7}))}
+ if(mode===1){g.appendChild(el('rect',{x:35,y:48,width:550,height:380,rx:18,fill:'none',stroke:'#31c7d9','stroke-width':3,'stroke-dasharray':'9 7',opacity:.7}))}
 }
 const slides=[
  {title:'Start with a trained GCN',k:'1 · Threat model',p:'The attacker operates at test time and may add or remove only a limited number of graph edges.',formula:'1% / 2% / 5% / 10% / 15% of feasible edges',pills:[['Threat','red'],['Inductive','cyan'],['Test-time','orange']],tip:'Goal: reduce node-classification accuracy without retraining the model.'},
