@@ -97,6 +97,14 @@ installation. By default, existing splits and compatible trained models are
 reused. The script validates the cached CoraML archive and removes it if
 corrupt, allowing PyG to download a fresh copy.
 
+### Presentation animation
+
+A standalone 16:9 browser animation explaining the EvA attack loop is available at
+[`reproduction/eva_attack_animation.html`](reproduction/eva_attack_animation.html).
+Open it in a browser to use the autoplay timeline or the Back/Next controls.
+A final-frame poster is at
+[`reproduction/eva_attack_animation_poster.png`](reproduction/eva_attack_animation_poster.png).
+
 ### Key Parameters
 
 | Parameter | Description | Default |

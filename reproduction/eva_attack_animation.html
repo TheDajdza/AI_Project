@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EvA: Evolutionary Attacks on Graphs</title>
+<style>
+:root { --navy:#10182c; --ink:#182033; --muted:#667085; --cyan:#31c7d9; --orange:#ffad66; --red:#ef6a73; --green:#4ac6a2; --cream:#f7f8fb; }
+*{box-sizing:border-box} body{margin:0;background:#0b1020;color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;overflow:hidden}
+.slide{width:100vw;height:100vh;max-height:56.25vw;margin:auto;background:var(--cream);position:relative;overflow:hidden}
+header{height:92px;padding:28px 44px 16px;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid #dde2ec}
+.title{font-size:32px;font-weight:800;letter-spacing:-.02em}.title span{color:#667085;font-weight:500}.counter{font-size:13px;color:#667085;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.stage{position:absolute;left:44px;right:44px;top:108px;bottom:92px;display:grid;grid-template-columns:1.08fr .92fr;gap:24px}
+.panel{background:white;border:1px solid #e3e7ef;border-radius:18px;box-shadow:0 10px 30px rgba(16,24,44,.07);position:relative;overflow:hidden}
+.graph{height:100%}.details{padding:22px 28px}
+.kicker{color:#758195;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+.details h2{font-size:27px;line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}.details p{font-size:15px;line-height:1.38;color:#4c566a;margin:0 0 12px}
+.formula{background:#10182c;color:white;border-radius:12px;padding:11px 14px;font-family:"Courier New",monospace;font-size:13px;margin:8px 0}.pillrow{display:flex;gap:8px;flex-wrap:wrap}.pill{border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800;background:#edf0f6}.pill.cyan{background:#dff7fa;color:#087985}.pill.orange{background:#fff0de;color:#9a5a1b}.pill.red{background:#fde7e9;color:#a43b43}
+footer{position:absolute;left:44px;right:44px;bottom:18px;height:58px;display:flex;align-items:center;gap:10px}
+button{height:42px;border:1px solid #d7dde8;border-radius:10px;background:white;color:#242e43;font-weight:800;padding:0 16px;cursor:pointer}button:hover{background:#f2f4f8}button.primary{background:#10182c;color:white;border-color:#10182c}.progress{flex:1;height:6px;background:#dde2ec;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),#6c73f3);transition:width .45s ease}
+.nodes circle{transition:all .45s ease}.edge{stroke:#bec6d4;stroke-width:3;transition:all .45s ease}.edge.added{stroke:var(--orange);stroke-width:7;filter:drop-shadow(0 0 5px rgba(255,173,102,.55))}.edge.removed{stroke:var(--red);stroke-width:7;stroke-dasharray:7 8;filter:drop-shadow(0 0 5px rgba(239,106,115,.45))}.edge.focus{stroke:var(--cyan);stroke-width:6}.node-base{fill:#b4bfd0}.node-target{fill:#ef6a73}.node-hot{fill:#31c7d9}.node-good{fill:#4ac6a2}.node-label{font-size:12px;fill:#667085;text-anchor:middle;font-weight:800}.halo{fill:none;stroke:#31c7d9;stroke-width:2;opacity:.2}.pulse{animation:pulse 1.6s ease-out infinite}@keyframes pulse{0%{r:28;opacity:.5}100%{r:48;opacity:0}}
+.population{display:flex;gap:8px;margin-top:18px}.chromosome{height:74px;flex:1;border:1px solid #dde2ec;border-radius:10px;padding:8px;background:#fafbfd}.bits{display:flex;gap:3px;height:30px}.bit{flex:1;border-radius:3px;background:#cad2df}.bit.on{background:var(--orange)}.score{font-size:11px;color:#667085;margin-top:7px;text-align:center;font-weight:800}.rank{font-size:12px;font-weight:900;color:#10182c}.rank.best{color:#087985}
+.step-dots{display:flex;gap:7px;margin-top:16px}.dot{width:9px;height:9px;border-radius:50%;background:#dfe4ec}.dot.on{background:var(--cyan)}
+.fade{animation:fade .36s ease}@keyframes fade{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="slide">
+<header><div class="title">EvA <span>/ evolutionary graph attack</span></div><div class="counter" id="counter">1 / 6</div></header>
+<section class="stage">
+  <div class="panel graph"><svg id="svg" viewBox="0 0 620 470" width="100%" height="100%" aria-label="EvA attack animation"></svg></div>
+  <aside class="panel details" id="details"></aside>
+</section>
+<footer><button id="prev">← Back</button><button class="primary" id="play">Pause</button><button id="next">Next →</button><div class="progress"><i id="bar"></i></div></footer>
+</div>
+<script>
+const ns='http://www.w3.org/2000/svg';
+const svg=document.getElementById('svg'), details=document.getElementById('details'), bar=document.getElementById('bar'), counter=document.getElementById('counter');
+const nodes=[
+ {id:'A',x:130,y:110,c:'node-hot'}, {id:'B',x:310,y:72,c:'node-base'}, {id:'C',x:495,y:130,c:'node-base'},
+ {id:'D',x:210,y:235,c:'node-target'}, {id:'E',x:390,y:220,c:'node-target'}, {id:'F',x:520,y:330,c:'node-base'},
+ {id:'G',x:135,y:355,c:'node-base'}, {id:'H',x:320,y:395,c:'node-hot'}, {id:'I',x:420,y:115,c:'node-base'}
+];
+const edges=[[0,1],[0,3],[1,2],[1,4],[1,8],[2,4],[2,5],[3,6],[3,4],[3,7],[4,5],[4,7],[4,8],[5,7],[6,7],[7,8]];
+let step=0, timer=null, playing=true;
+function el(name,attrs={},text=''){const e=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text)e.textContent=text;return e}
+function drawGraph(mode){svg.innerHTML='';const g=el('g',{});svg.appendChild(g);
+ for(const [i,j] of edges){const a=nodes[i],b=nodes[j];let cls='edge';if(mode>=4&&(i===0&&j===4))cls+=' added';if(mode>=4&&(i===3&&j===7))cls+=' removed';if(mode===3&&((i===0&&j===4)||(i===3&&j===7)))cls+=' focus';g.appendChild(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:cls}))}
+ if(mode>=4){const a=nodes[0],b=nodes[4];g.appendChild(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'edge added'}));}
+ nodes.forEach(n=>{g.appendChild(el('circle',{cx:n.x,cy:n.y,r:n.c==='node-target'?29:25,class:n.c}));g.appendChild(el('text',{x:n.x,y:n.y+5,class:'node-label'},n.id));if(n.c==='node-hot'||n.c==='node-target'){g.appendChild(el('circle',{cx:n.x,cy:n.y,r:28,class:'halo pulse'}))}});
+ if(mode===1){g.appendChild(el('rect',{x:65,y:82,width:500,height:315,rx:18,fill:'none',stroke:'#31c7d9','stroke-width':3,'stroke-dasharray':'9 7',opacity:.7}))}
+}
+const slides=[
+ {title:'Start with a trained GCN',k:'1 · Threat model',p:'The attacker operates at test time and may add or remove only a limited number of graph edges.',formula:'< 1% / 2% / 5% / 10% / 15% of feasible edges',pills:[['Threat','red'],['Inductive','cyan'],['Test-time','orange']],tip:'Goal: reduce node-classification accuracy without retraining the model.'},
+ {title:'Encode each perturbation',k:'2 · Sparse candidate',p:'A candidate solution is a sparse edge-flip set: mostly zero, with a small number of one-bits representing swaps.',formula:'candidate = [0, 1, 0, 0, 1, 0, …]',pills:[['Sparse','cyan'],['Limited budget','orange']],tip:'This encoding avoids representing an entire dense graph for every solution.'},
+ {title:'Build a population',k:'3 · Search candidates',p:'EvA initializes multiple candidate perturbations, each using a similar budget of edge flips.',formula:'population size = 32  /  512',pills:[['Candidate A','orange'],['Candidate B','cyan'],['Candidate C','green']],tip:'More candidates provide more alternatives, but also more evaluation work.'},
+ {title:'Evaluate black-box outcomes',k:'4 · Fitness',p:'Each candidate is applied to the graph and evaluated through model outputs. EvA favors candidates that lower test accuracy.',formula:'fitness(candidate) = test accuracy ↓',pills:[['No gradients','red'],['Forward model','cyan'],['Lower is better','orange']],tip:'In this benchmark, test labels provide the objective; real deployment feedback can be weaker.'},
+ {title:'Select, cross over, mutate',k:'5 · Evolution step',p:'Good candidates survive. Crossover combines their edge choices, then mutation explores nearby or targeted new flips.',formula:'select → crossover → targeted mutation',pills:[['Tournament selection','cyan'],['30 crossover points','orange'],['2-hop targeting','red']],tip:'Targeted mutation makes the search more practical than changing arbitrary edges.'},
+ {title:'Repeat until search ends',k:'6 · Final perturbation',p:'The evolutionary process returns the best edge-flip set found across all generations.',formula:'1,024 steps × 512 population',pills:[['Best candidate','cyan'],['Added edge','orange'],['Removed edge','red']],tip:'Dashed red = removed edge; bright orange = added edge.'}
+];
+function population(){return `<div class="population"><div class="chromosome"><div class="rank best">A · 78%</div><div class="bits"><i class="bit"></i><i class="bit on"></i><i class="bit"></i><i class="bit on"></i><i class="bit"></i><i class="bit"></i></div></div><div class="chromosome"><div class="rank">B · 81%</div><div class="bits"><i class="bit on"></i><i class="bit"></i><i class="bit"></i><i class="bit"></i><i class="bit on"></i><i class="bit"></i></div></div><div class="chromosome"><div class="rank">C · 83%</div><div class="bits"><i class="bit"></i><i class="bit"></i><i class="bit on"></i><i class="bit"></i><i class="bit"></i><i class="bit on"></i></div></div></div>`}
+function render(){const s=slides[step];drawGraph(step);let extra=step===2?population():'';let dots='<div class="step-dots">'+slides.map((_,i)=>`<i class="dot ${i===step?'on':''}"></i>`).join('')+'</div>';details.className='panel details fade';details.innerHTML=`<div class="kicker">${s.k}</div><h2>${s.title}</h2><p>${s.p}</p><div class="formula">${s.formula}</div><div class="pillrow">${s.pills.map(([x,c])=>`<span class="pill ${c}">${x}</span>`).join('')}</div>${extra}<p style="margin-top:${step===2?'10':'12'}px;font-size:14px;color:#667085"><strong>Intuition:</strong> ${s.tip}</p>${dots}`;counter.textContent=`${step+1} / ${slides.length}`;bar.style.width=((step+1)/slides.length*100)+'%'}
+function next(){step=(step+1)%slides.length;render()}function prev(){step=(step-1+slides.length)%slides.length;render()}
+document.getElementById('next').onclick=()=>{next();resetTimer()};document.getElementById('prev').onclick=()=>{prev();resetTimer()};
+document.getElementById('play').onclick=e=>{playing=!playing;e.currentTarget.textContent=playing?'Pause':'Play';if(playing)resetTimer();else clearInterval(timer)}
+function resetTimer(){clearInterval(timer);if(playing)timer=setInterval(next,4500)}
+render();resetTimer();
+</script>
+</body>
+</html>
