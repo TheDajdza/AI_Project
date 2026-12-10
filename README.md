@@ -105,6 +105,23 @@ Open it in a browser to use the autoplay timeline or the Back/Next controls.
 A final-frame poster is at
 [`reproduction/eva_attack_animation_poster.png`](reproduction/eva_attack_animation_poster.png).
 
+### Expanded resource-limited reproduction
+
+The paper's main inductive EvA-vs-PRBCD comparison can be run across CoraML,
+CiteSeer, and PubMed, using GCN, GAT, APPNP, and GPRGNN:
+
+```bash
+.venv/bin/python reproduction/run_main_reproduction.py
+```
+
+The run uses five non-stratified splits and six budgets through epsilon 0.20.
+It uses reduced CPU search settings, writes data to an isolated ignored
+workspace, and resumes completed jobs when rerun. Results are written to
+`reproduction/expanded_per_split.csv` and
+`reproduction/expanded_summary.csv`. For the included scope and explicit
+exclusions, see
+[`reproduction/expanded_protocol.md`](reproduction/expanded_protocol.md).
+
 ### Key Parameters
 
 | Parameter | Description | Default |
